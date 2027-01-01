@@ -1,0 +1,14 @@
+{
+  "name": "@speed-motion/rename",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "node --check rename.mjs && node --check check-english.mjs && node --check project.mjs",
+    "check": "node check-english.mjs"
+  },
+  "devDependencies": {
+    "ts-morph": "^24.0.0"
+  }
+}

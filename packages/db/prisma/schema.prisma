@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AssetKind {
+  SVG
+  IMAGE
+  AUDIO
+  FONT
+}
+
+model Project {
+  id                String         @id @default(cuid())
+  name              String
+  mainCompositionId String
+  favoriteFonts     Json           @default("[]")
+  recentFonts       Json           @default("[]")
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  compositions      Composition[]
+  textStyles        TextStyle[]
+  assets            ProjectAsset[]
+}
+
+model Composition {
+  id          String   @id @default(cuid())
+  projectId   String
+  name        String
+  width       Int      @default(1920)
+  height      Int      @default(1080)
+  fps         Int      @default(30)
+  totalFrames Int      @default(90)
+  background  String   @default("#111318")
+  workStart   Int      @default(0)
+  workEnd     Int      @default(90)
+  layers      Json     @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model Asset {
+  id            String         @id @default(cuid())
+  name          String
+  kind          AssetKind
+  mimeType      String
+  sizeBytes     Int
+  s3Bucket      String
+  s3Key         String         @unique
+  url           String
+  width         Int?
+  height        Int?
+  durationSec   Float?
+  waveformPeaks Json?
+  fontFamily    String?
+  createdAt     DateTime       @default(now())
+
+  projects      ProjectAsset[]
+}
+
+model ProjectAsset {
+  projectId String
+  assetId   String
+  addedAt   DateTime @default(now())
+
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  asset     Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, assetId])
+}
+
+model TextStyle {
+  id         String  @id @default(cuid())
+  projectId  String
+  name       String
+  typography Json
+
+  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}

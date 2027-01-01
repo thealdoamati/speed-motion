@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "allowJs": true
+  },
+  "include": [
+    "../../apps/editor/src",
+    "../../apps/editor/e2e",
+    "../../apps/editor/*.ts",
+    "../../apps/api/src",
+    "../../packages/*/src",
+    "../brand/*.mjs",
+    "../video-ai/*.mjs",
+    "../publish/*.mjs"
+  ]
+}

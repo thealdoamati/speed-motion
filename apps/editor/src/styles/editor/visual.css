@@ -1,0 +1,103 @@
+/* 4 fill options do not fit beside the label */
+.prop-row.fill-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  height: auto;
+  padding: 4px;
+}
+
+.canvas-vector {
+  position: relative;
+}
+
+.canvas-vector-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.inspector-hint {
+  margin: 0 4px 8px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.align-row[hidden] {
+  display: none;
+}
+
+/* Shift + click marks layers, not text */
+.tl-name-row,
+.tl-track-row {
+  user-select: none;
+}
+
+.tl-whip-btn[hidden] {
+  display: none;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Same look as the Create screen: loose rounded panels, pill tabs and
+   buttons. Appearance only: editor functions do not change.
+   ════════════════════════════════════════════════════════════════ */
+.editor-shell { background: var(--create-page); }
+.topbar { background: transparent; border-bottom: none; padding: 0 var(--sp-3); }
+.topbar .icon-btn { width: 32px; height: 32px; background: var(--create-rail); }
+.topbar .icon-btn:hover { background: var(--surface-active); }
+.btn-export { height: 32px; padding: 0 var(--sp-4); border-radius: var(--radius-pill); }
+.btn-create { height: 32px; background: var(--create-rail); }
+
+.workspace-middle { gap: var(--sp-2); padding: 0 var(--sp-2); }
+.left-panel, .right-panel, .canvas-stage, .bottom-dock { border: none; border-radius: var(--radius-canvas); box-shadow: var(--shadow-relevo); }
+.left-panel, .right-panel, .bottom-dock { background: var(--surface-1); }
+.left-panel.is-collapsed { margin-right: calc(-1 * var(--sp-2)); }
+.right-panel.is-collapsed { margin-left: calc(-1 * var(--sp-2)); }
+.bottom-dock { margin: var(--sp-2); }
+.bottom-dock-bar { height: 44px; }
+.bottom-dock-content { border-radius: 0 0 var(--radius-canvas) var(--radius-canvas); }
+.bottom-resizer { top: calc(-1 * var(--sp-2)); height: var(--sp-2); }
+
+/* pill tabs, instead of the underline */
+.panel-tabs { gap: 2px; height: auto; margin: var(--sp-2) var(--sp-2) 0; padding: var(--sp-1); border: none; border-radius: var(--radius-pill); background: var(--create-rail); }
+.panel-tabs .panel-tab { flex: 1; height: 28px; border-radius: var(--radius-pill); }
+.panel-tabs .panel-tab.is-active { background: var(--create-raised); box-shadow: var(--shadow-relevo); }
+.panel-tabs .panel-tab.is-active::after { display: none; }
+
+.dock-view-switch { padding: var(--sp-1); border: none; border-radius: var(--radius-pill); background: var(--create-rail); }
+.dock-switch-btn { height: 26px; padding: 0 var(--sp-3); border-radius: var(--radius-pill); }
+.dock-switch-btn.is-active { background: var(--create-raised); box-shadow: var(--shadow-relevo); }
+.dock-icon-btn { border-radius: var(--radius-pill); }
+.interp-chip { height: 24px; padding: 0 var(--sp-3); border: none; border-radius: var(--radius-pill); background: var(--create-rail); }
+
+.segmented-row { padding: var(--sp-1); border-radius: var(--radius-pill); background: var(--create-rail); }
+.seg-btn { border-radius: var(--radius-pill); }
+.seg-btn.is-active { background: var(--create-raised); box-shadow: var(--shadow-relevo); }
+.popover { border-radius: var(--radius-canvas); }
+.btn-ghost, .btn-ghost-sm, .btn-export-confirm { border-radius: var(--radius-pill); }
+.preset-tabs { gap: 2px; margin: var(--sp-2) var(--sp-2) 0; padding: 2px; border: none; border-radius: var(--radius-pill); background: var(--create-rail); }
+.preset-tab { height: 24px; margin: 0; border: none; border-radius: var(--radius-pill); font-size: var(--text-11); white-space: nowrap; }
+.preset-tab.is-active { background: var(--create-raised); box-shadow: var(--shadow-relevo); }
+.chip-btn { padding: 2px var(--sp-2); border-radius: var(--radius-pill); }
+.chip-btn.is-active { background: var(--create-rail); }
+
+/* Editor AI with the same presence as the first screen; whatever does not fit the dock height disappears */
+.bottom-dock-right[hidden] { display: none; }
+.ai-panel { position: relative; overflow: hidden; }
+.ai-panel > :not(.create-aura) { position: relative; }
+.ai-panel > .create-aura i { width: 38vw; height: 38vw; }
+.ai-panel > .create-aura i:nth-child(1) { left: 12%; top: -60%; }
+.ai-panel > .create-aura i:nth-child(2) { right: 8%; top: -30%; }
+.ai-panel > .create-aura i:nth-child(3) { left: 36%; bottom: -90%; }
+.ai-panel[data-empty='true'] { justify-content: center; gap: var(--sp-3); }
+.ai-panel[data-empty='true'] .ai-scroll { flex: 0 1 auto; overflow: hidden; }
+.ai-title { margin: 0; font-size: var(--text-18); font-weight: 500; letter-spacing: -0.02em; }
+.ai-composer-wrap { padding-bottom: var(--sp-3); }
+.ai-panel[data-empty='true'] .ai-composer-wrap { padding-bottom: 0; }
+.ai-composer { position: relative; width: min(var(--create-column-w), 100%); border-color: var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pill); }
+.ai-composer:focus-within { border-color: var(--border); box-shadow: var(--shadow-pill), 0 0 48px -12px color-mix(in srgb, var(--ai-2) 55%, transparent); }
+.ai-input { min-height: 28px; }
+.ai-suggestions { flex: none; margin: 0; padding: 0 var(--sp-4); }
+.ai-suggestion { display: inline-flex; align-items: center; gap: var(--sp-1); height: 28px; padding: 0 var(--sp-3); border: none; background: var(--create-rail); }
+.ai-suggestion:hover { background: var(--surface-active); }
+@container (max-height: 215px) { .ai-title { display: none; } }
+@container (max-height: 160px) { .ai-suggestions { display: none; } }

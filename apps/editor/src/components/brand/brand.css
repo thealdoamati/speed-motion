@@ -1,0 +1,66 @@
+/* Speed Motion logo. Symbol size in --brand-size; everything else derives from it. */
+.brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--brand-size);
+  color: var(--text-primary);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The reserve defines the resting logo space; the animation sits on top and does not change the bar size. */
+.brand-slot,
+.brand-live {
+  display: flex;
+  align-items: center;
+}
+.brand-slot {
+  visibility: hidden;
+}
+.brand-live {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+/* The box always has the resting logo size; the symbol grows inside it without pushing anything. */
+.brand-box {
+  position: relative;
+  flex: none;
+  width: var(--brand-size);
+  height: var(--brand-size);
+}
+.brand-symbol {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--brand-size);
+  height: var(--brand-size);
+}
+
+.brand-text {
+  margin-left: calc(var(--brand-size) * 0.15);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.brand-name {
+  display: block;
+  padding-bottom: calc(var(--brand-size) * 0.033);
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: calc(var(--brand-size) * 0.4167);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.topbar-brand {
+  margin-right: var(--sp-2);
+}
+
+/* In a narrow window only the symbol stays, to not squeeze tabs and buttons. */
+@media (max-width: 900px) {
+  .topbar-brand .brand-text,
+  .create-brand .brand-text {
+    display: none;
+  }
+}

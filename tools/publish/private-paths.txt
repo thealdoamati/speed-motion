@@ -1,0 +1,2 @@
+# Paths that do not go to the public repository (one per line).
+docs/specs/

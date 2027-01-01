@@ -1,0 +1,326 @@
+/* ───────────────────────── Center Canvas Stage ───────────────────────── */
+.canvas-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6) var(--sp-6) 64px;
+  background: var(--bg-stage);
+  overflow: hidden;
+}
+
+.canvas-stage.is-drag-over::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-canvas);
+  pointer-events: none;
+}
+
+.canvas-viewport {
+  position: relative;
+  border-radius: var(--radius-canvas);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.canvas-artboard {
+  position: relative;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+.canvas-layer-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  cursor: pointer;
+}
+
+.canvas-shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-shape-fx {
+  position: relative;
+}
+
+.gradient-bar {
+  height: 14px;
+  margin: 4px 0 8px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+}
+
+.gradient-stop {
+  display: grid;
+  grid-template-columns: 20px 18px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px;
+  border-radius: var(--radius-control);
+}
+
+.gradient-stop:hover {
+  background: var(--surface-hover);
+}
+
+.gradient-stop > .prop-color-input,
+.gradient-stop > .kf-diamond-btn,
+.gradient-stop > .icon-btn {
+  grid-row: 1;
+}
+.gradient-stop > .icon-btn {
+  grid-column: 4;
+}
+.gradient-stop > .prop-row {
+  grid-column: 1 / -1;
+}
+
+.gradient-stop .prop-row {
+  height: 24px;
+  padding: 0;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+.gradient-stop .prop-row:hover {
+  background: transparent;
+}
+
+.gradient-stop .prop-label {
+  color: var(--text-tertiary);
+  font-size: var(--text-11);
+}
+
+.gradient-stop .prop-scrub-value {
+  margin-left: auto;
+}
+
+.gradient-stop .prop-color-input {
+  width: 20px;
+  height: 20px;
+}
+
+.effect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0 6px;
+}
+
+.effect-card + .effect-card {
+  border-top: 1px solid var(--border);
+}
+
+.effect-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.effect-name {
+  flex: 1;
+  font-size: var(--text-12);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.effect-name.is-off {
+  color: var(--text-tertiary);
+}
+
+.canvas-shape-fx-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.canvas-selection-outline {
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Scale/rotation handles (constant size via --hs, set in the component) */
+.canvas-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+  box-sizing: border-box;
+  pointer-events: auto;
+  z-index: 7;
+  transform: translate(-50%, -50%) scale(var(--hs, 1));
+}
+.canvas-handle.handle-nw { left: 0; top: 0; cursor: nwse-resize; }
+.canvas-handle.handle-ne { left: 100%; top: 0; cursor: nesw-resize; }
+.canvas-handle.handle-sw { left: 0; top: 100%; cursor: nesw-resize; }
+.canvas-handle.handle-se { left: 100%; top: 100%; cursor: nwse-resize; }
+.canvas-handle.handle-rot {
+  left: 50%;
+  top: 0;
+  border-radius: 9999px;
+  cursor: grab;
+  transform: translate(-50%, -50%) scale(var(--hs, 1)) translateY(-20px);
+}
+
+/* Empty & Loading States */
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  transform-origin: center center;
+  padding: var(--sp-6);
+}
+
+.empty-title {
+  margin: 0;
+  font-size: var(--text-15);
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.empty-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.btn-ghost {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-12);
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) var(--ease-ui);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+}
+
+.btn-ghost-sm {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-12);
+  color: var(--text-primary);
+}
+
+.btn-ghost-sm:hover {
+  background: var(--surface-hover);
+}
+
+.figma-inline-form {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.figma-url-input {
+  width: 260px;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--text-12);
+  color: var(--text-primary);
+}
+
+.canvas-loading-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+}
+
+/* Floating Playback Pill */
+.playback-pill {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15; /* the zoomed canvas goes underneath */
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 0 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-pill);
+}
+
+.pill-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  transition: background-color var(--dur-fast) var(--ease-ui);
+}
+
+.pill-btn:hover {
+  background: var(--surface-hover);
+}
+
+.pill-btn.is-active .ui-icon {
+  color: var(--text-primary);
+}
+
+.pill-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.pill-timecode {
+  font-size: var(--text-12);
+  color: var(--text-primary);
+  padding: 0 6px;
+  min-width: 74px;
+  text-align: center;
+}
+
+.pill-zoom-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--text-11);
+  color: var(--text-secondary);
+  border-radius: var(--radius-control);
+  transition: background-color var(--dur-fast) var(--ease-ui),
+    color var(--dur-fast) var(--ease-ui);
+}
+
+.pill-zoom-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}

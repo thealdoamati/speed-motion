@@ -1,0 +1,27 @@
+{
+  "name": "speed-motion",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @speed-motion/editor dev",
+    "dev:api": "pnpm --filter @speed-motion/api dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @speed-motion/editor test:e2e",
+    "db:generate": "pnpm --filter @speed-motion/db generate",
+    "db:migrate": "pnpm --filter @speed-motion/db migrate",
+    "check:english": "node tools/rename/check-english.mjs"
+  },
+  "packageManager": "pnpm@9.7.0",
+  "pnpm": {
+    "overrides": {
+      "effect": "^3.22.1",
+      "deepmerge-ts": ">=8.0.0",
+      "ws": "^8.23.4"
+    }
+  }
+}

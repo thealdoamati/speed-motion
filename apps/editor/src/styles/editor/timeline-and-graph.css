@@ -1,0 +1,551 @@
+/* ───────────────────────── Bottom Dock (Timeline + Graph) ───────────────────────── */
+.bottom-dock {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.bottom-resizer {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  z-index: 10;
+}
+
+.bottom-dock-bar {
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.bottom-dock-left,
+.bottom-dock-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.dock-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.dock-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: var(--text-12);
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) var(--ease-ui),
+    color var(--dur-fast) var(--ease-ui);
+}
+
+.dock-switch-btn.is-active {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.kf-interp-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kf-count-label {
+  font-size: var(--text-11);
+  color: var(--text-tertiary);
+  margin-right: 4px;
+}
+
+.interp-chip {
+  height: 20px;
+  padding: 0 7px;
+  font-size: var(--text-11);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: background-color var(--dur-fast) var(--ease-ui),
+    color var(--dur-fast) var(--ease-ui);
+}
+
+.interp-chip:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.zoom-hint {
+  font-size: var(--text-11);
+  color: var(--text-tertiary);
+}
+
+.bottom-dock-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Timeline */
+.timeline-root {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  background: var(--bg);
+}
+
+.timeline-names-col {
+  position: relative;
+  width: var(--left-panel-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.timeline-corner-spacer {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.timeline-corner-label {
+  font-size: var(--text-11);
+  color: var(--text-tertiary);
+}
+
+.timeline-names-body {
+  flex: 1;
+  overflow: hidden; /* scroll controlled by the tracks */
+}
+
+/* compensates the ruler (28px) that only exists in the tracks column */
+.timeline-names-body::after {
+  content: '';
+  display: block;
+  height: 28px;
+}
+
+.tl-name-row {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-ui);
+}
+
+.tl-name-row:hover {
+  background: var(--surface-hover);
+}
+
+.tl-name-row.is-selected {
+  background: var(--surface-active);
+}
+
+.tl-name-row.is-drop-target {
+  outline: 1px dashed var(--accent);
+}
+
+.tl-expand-btn {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tl-path-thumb {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: var(--radius-control);
+  /* mid gray: black and white shapes stay visible in both themes */
+  background: var(--thumb-bg);
+}
+
+.tl-layer-title {
+  flex: 1;
+  min-width: 52px;
+  font-size: var(--text-12);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-prop-name-row {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  font-size: var(--text-11);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  text-align: left;
+}
+
+.tl-prop-name-row {
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.tl-prop-name-row {
+  cursor: pointer;
+}
+.tl-prop-name-row .mini-icon-btn {
+  margin-left: auto;
+}
+.tl-prop-name-row .mini-icon-btn + .tl-prop-value {
+  margin-left: 0;
+}
+.tl-prop-name-row .tl-prop-value {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.tl-prop-name-row:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.marquee-rect {
+  position: absolute;
+  border: 1px dashed var(--accent);
+  background: var(--accent-muted);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.graph-channel-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.timeline-tracks-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  position: relative;
+}
+
+.timeline-tracks-inner {
+  position: relative;
+  min-height: 100%;
+}
+
+.timeline-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 28px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  cursor: ew-resize;
+}
+
+.work-area-bar {
+  position: absolute;
+  top: 0;
+  height: 5px;
+  background: var(--border-strong);
+  cursor: grab;
+}
+
+.work-area-handle {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 9px;
+  background: var(--text-secondary);
+  cursor: ew-resize;
+}
+
+.work-area-handle.is-left {
+  left: 0;
+  border-bottom-right-radius: 2px;
+}
+
+.work-area-handle.is-right {
+  right: 0;
+  border-bottom-left-radius: 2px;
+}
+
+.ruler-tick {
+  position: absolute;
+  top: 7px;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.ruler-tick-label {
+  display: block;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  transform: translateX(4px);
+  white-space: nowrap;
+}
+
+.ruler-tick-mark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 6px;
+  background: var(--border-strong);
+}
+
+.tl-track-row {
+  position: relative;
+  height: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tl-track-row.is-selected {
+  background: var(--surface-hover);
+}
+
+.tl-prop-track-row {
+  position: relative;
+  height: 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.tl-duration-bar {
+  position: absolute;
+  top: 5px;
+  height: 18px;
+  background: var(--track-bar);
+  border-radius: 3px;
+  cursor: grab;
+  transition: background-color var(--dur-fast) var(--ease-ui);
+}
+
+.tl-duration-bar.is-selected {
+  background: var(--track-bar-selected);
+}
+
+.tl-trim-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.tl-trim-handle.is-left {
+  left: 0;
+}
+
+.tl-trim-handle.is-right {
+  right: 0;
+}
+
+.tl-kf-anchor {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.kf-glyph-btn {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.timeline-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.playhead-head {
+  position: sticky;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  background: var(--accent);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.playhead-line {
+  width: 1px;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+/* ───────────────────────── Graph Editor ───────────────────────── */
+.graph-root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--surface-graph);
+}
+
+.graph-sidebar {
+  width: 180px;
+  flex-shrink: 0;
+  padding: var(--sp-2);
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.graph-sidebar-title {
+  font-size: var(--text-11);
+  color: var(--text-tertiary);
+  padding: 4px 6px;
+}
+
+.graph-channel-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 26px;
+  padding: 0 6px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-12);
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) var(--ease-ui),
+    color var(--dur-fast) var(--ease-ui);
+}
+
+.graph-channel-btn:hover {
+  background: var(--surface-hover);
+}
+
+.graph-channel-btn.is-active {
+  color: var(--text-primary);
+}
+
+.graph-channel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.graph-channel-label {
+  flex: 1;
+  text-align: left;
+  font-size: var(--text-12);
+  color: inherit;
+}
+
+.graph-channel-count {
+  font-size: var(--text-11);
+  color: var(--text-tertiary);
+}
+
+.graph-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.graph-svg {
+  display: block;
+}
+
+.graph-axis-text {
+  font-size: 10px;
+  fill: var(--text-tertiary);
+}
+
+.graph-handle {
+  cursor: pointer;
+}
+
+.graph-kf-node {
+  cursor: move;
+}
+
+.graph-mode-segmented {
+  position: sticky;
+  right: 12px;
+  float: right;
+  bottom: 12px;
+  margin-top: -36px;
+  margin-right: 12px;
+  display: inline-flex;
+  padding: 2px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  z-index: 6;
+}
+
+.graph-seg-btn {
+  padding: 3px 9px;
+  font-size: var(--text-11);
+  color: var(--text-secondary);
+  border-radius: 4px;
+}
+
+.graph-seg-btn.is-active {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.graph-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 4px 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--text-11);
+  color: var(--text-primary);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 20;
+}

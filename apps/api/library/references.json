@@ -1,0 +1,328 @@
+[
+  {
+    "id": "x-isaac",
+    "link": "https://x.com/isaacedits_/status/2121892930596274446",
+    "goals": [
+      "company",
+      "launch"
+    ],
+    "pace": "fast",
+    "format": "16:9",
+    "duration": 63,
+    "background": "alternates light, photo, lit dark and soft gradient",
+    "animations": [
+      "giant text crosses the screen with letters appearing at the edge",
+      "a notification slides in from the corner and pushes the previous one, its text being typed",
+      "a phrase word by word, born colored and then darkening",
+      "fixed prefix with the last word swapping together with the background",
+      "a color stain turns light to dark while the phrase swaps",
+      "zoom on the button, click and cut to the next phrase",
+      "words fall diagonally, one after another"
+    ],
+    "copy": [
+      "each chapter changes visual world",
+      "cards floating around a phrase",
+      "a word rotating inside a pill within the same phrase"
+    ]
+  },
+  {
+    "id": "x-kirtan",
+    "link": "https://x.com/kirtanlb/status/2080299345140953231",
+    "goals": [
+      "launch",
+      "demo"
+    ],
+    "pace": "medium",
+    "format": "16:9",
+    "duration": 30,
+    "background": "pure white, then the product screen over a real scene",
+    "animations": [
+      "letters enter in a sweep from left to right",
+      "the phrase swaps in place keeping one word",
+      "the words move apart and an image enters mid phrase",
+      "a clicked thumbnail grows into the next scene",
+      "the button color takes the screen and dissolves into the new scene",
+      "the page scrolls like a camera, without stopping"
+    ],
+    "copy": [
+      "opening with only small text swapping",
+      "thumbnails enter mid phrase",
+      "the screen scrolls like a camera and not like a slide"
+    ]
+  },
+  {
+    "id": "x-abdullah",
+    "link": "https://x.com/abdullah4204k/status/2111150845358444902",
+    "goals": [
+      "demo",
+      "ad"
+    ],
+    "pace": "fast",
+    "format": "16:9",
+    "duration": 52,
+    "background": "white with a single color glow rising from below",
+    "animations": [
+      "a card grows from vertical to full screen",
+      "a giant word is born close to the camera with blur",
+      "rings pulse from the dot that becomes the logo",
+      "the name is typed next to the symbol",
+      "one word of the phrase gets a colored pill",
+      "numbers and chart count while the camera moves down"
+    ],
+    "copy": [
+      "enlarged panel cut by the screen edge",
+      "text on one side and interface on the other",
+      "one colored word per phrase"
+    ]
+  },
+  {
+    "id": "x-motionimo",
+    "link": "https://x.com/motionimo/status/2080214027003740547",
+    "goals": [
+      "demo",
+      "launch"
+    ],
+    "pace": "medium",
+    "format": "16:9",
+    "duration": 73,
+    "background": "near white, with stretches of colored blur behind dark cards",
+    "animations": [
+      "screen blocks assemble one by one from blurred shapes",
+      "the camera zooms and glides over the interface without stopping",
+      "a spinning badge works as a cursor and guides the eye"
+    ],
+    "copy": [
+      "a list of steps that checks itself",
+      "an image collage spreading from a phrase",
+      "a glass card over a color stain"
+    ]
+  },
+  {
+    "id": "x-aftermagics",
+    "link": "https://x.com/aftermagics/status/2126181762812534982",
+    "goals": [
+      "ad"
+    ],
+    "pace": "medium",
+    "format": "16:9",
+    "duration": 13,
+    "background": "flat cream with a cutout person",
+    "animations": [
+      "cards open into a row from the center",
+      "cards orbit the person, who stays still",
+      "jump from wide framing to close",
+      "the side card changes subject in place"
+    ],
+    "copy": [
+      "split composition: interface left, person right",
+      "cards that stack and fan out"
+    ]
+  },
+  {
+    "id": "x-shapelayer",
+    "link": "https://x.com/shapelayer/status/2093769644083454114",
+    "goals": [
+      "demo"
+    ],
+    "pace": "medium",
+    "format": "1:1",
+    "duration": 56,
+    "background": "cream inside a frame of a strong color",
+    "animations": [
+      "a horizontal carousel on top shows what comes next",
+      "huge zoom on the send button before the click",
+      "the typed message rises and becomes a bubble"
+    ],
+    "copy": [
+      "a central card that changes content without moving",
+      "a color frame as signature"
+    ]
+  },
+  {
+    "id": "ig-DaFx",
+    "link": "https://www.instagram.com/p/DaFxdljsUrx/",
+    "goals": [
+      "demo",
+      "ad"
+    ],
+    "pace": "fast",
+    "format": "16:9",
+    "duration": 26,
+    "background": "cream, then the whole screen turns the brand color",
+    "animations": [
+      "a button grows, the cursor clicks and it changes color",
+      "items jump into orbit from the button",
+      "a number counts from zero to the total",
+      "a list scrolls and a badge swaps next to the focused item"
+    ],
+    "copy": [
+      "a scrolling list with a badge swapping next to the focused item",
+      "chapter turn with the color taking the screen"
+    ]
+  },
+  {
+    "id": "ig-DaVs",
+    "link": "https://www.instagram.com/p/DaVsrxzT31J/",
+    "goals": [
+      "launch",
+      "demo"
+    ],
+    "pace": "medium",
+    "format": "16:9",
+    "duration": 28,
+    "background": "white with a blue halo, then a landscape",
+    "animations": [
+      "typed text with the last word swapping",
+      "the camera dives into the field until the button fills the screen",
+      "cut on click to white and the screens fly to the camera",
+      "the screens join and become a pulsing shape"
+    ],
+    "copy": [
+      "huge text crossing the screen",
+      "strong zoom on a button until it becomes the next scene",
+      "a mosaic of screens seen from afar"
+    ]
+  },
+  {
+    "id": "ig-Dbn1",
+    "link": "https://www.instagram.com/p/Dbn1uwLOphN/",
+    "goals": [
+      "company"
+    ],
+    "pace": "medium",
+    "format": "16:9",
+    "duration": 90,
+    "background": "dark green and calm landscape alternating",
+    "animations": [
+      "dots run in a wave and then arrange in a circle",
+      "the screen slides up changing chapter",
+      "badges change state one after another",
+      "everything converges into one word"
+    ],
+    "copy": [
+      "dark and light chapters alternate",
+      "loose dots that arrange into a shape",
+      "a product table enlarged until it becomes typography"
+    ]
+  },
+  {
+    "id": "ig-Dgpz",
+    "link": "https://www.instagram.com/p/DgpzCeeoJqg/",
+    "goals": [
+      "company"
+    ],
+    "pace": "fast",
+    "format": "16:9",
+    "duration": 25,
+    "background": "full screen photography",
+    "animations": [
+      "the card stays still and its content swaps in rhythm",
+      "the scenery behind the card moves and swaps",
+      "the card becomes a chat, bubbles entering one by one"
+    ],
+    "copy": [
+      "one card stays still while the world behind changes",
+      "the same notice format tells different cases"
+    ]
+  },
+  {
+    "id": "ig-DZiM",
+    "link": "https://www.instagram.com/p/DZiMsW8JpPM/",
+    "goals": [
+      "launch"
+    ],
+    "pace": "fast",
+    "format": "16:9",
+    "duration": 30,
+    "background": "black, white and full image",
+    "animations": [
+      "a fast carousel in perspective",
+      "one carousel image grows and takes the screen",
+      "focus rings open before the phrase appears",
+      "the center item lights up in color and the next one pushes"
+    ],
+    "copy": [
+      "a network of dots joined by lines",
+      "a passing image carousel"
+    ]
+  },
+  {
+    "id": "ig-DZtK",
+    "link": "https://www.instagram.com/p/DZtKHTUucX6/",
+    "goals": [
+      "demo"
+    ],
+    "pace": "medium",
+    "format": "16:9",
+    "duration": 41,
+    "background": "near black blue with purple light behind",
+    "animations": [
+      "a typed phrase while the camera glides along with the cursor",
+      "lines of code in depth pass out of focus",
+      "the text becomes a dot that turns into the symbol"
+    ],
+    "copy": [
+      "a command field with words highlighted while typing",
+      "colored light behind the focused element"
+    ]
+  },
+  {
+    "id": "ig-DRDb",
+    "link": "https://www.instagram.com/p/DRDbgvJDMY7/",
+    "goals": [
+      "ad",
+      "demo"
+    ],
+    "pace": "calm",
+    "format": "9:16",
+    "duration": 35,
+    "background": "black with a pulsing blue halo",
+    "animations": [
+      "the symbol opens into a typed phrase",
+      "the pill becomes the next element",
+      "a list rises like a conveyor and becomes filters",
+      "the brand color grows from the last button and opens the next phrase"
+    ],
+    "copy": [
+      "rings breathing behind a short phrase",
+      "chat bubbles lighting up"
+    ]
+  },
+  {
+    "id": "ig-logo-Daa4",
+    "link": "https://www.instagram.com/p/Daa43CqoE_o/",
+    "goals": [
+      "logo"
+    ],
+    "pace": "calm",
+    "format": "16:9",
+    "duration": 9,
+    "background": "black with a brand color glow",
+    "animations": [
+      "a dot grows into the symbol",
+      "the date stamp and text write from left to right",
+      "the color fades from purple to the final one"
+    ],
+    "copy": [
+      "an interface element turns into the symbol",
+      "the name appears after the symbol"
+    ]
+  },
+  {
+    "id": "scribe-v3",
+    "link": "https://www.youtube.com/watch?v=cw_NRHMOPtw",
+    "goals": [
+      "launch",
+      "demo"
+    ],
+    "pace": "calm",
+    "format": "16:9",
+    "duration": 60,
+    "background": "flat light gray and dark gray",
+    "copy": [
+      "a dot matrix as data visualization",
+      "a rule field being typed",
+      "lots of empty space between chapters"
+    ]
+  }
+]

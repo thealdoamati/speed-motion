@@ -1,0 +1,10 @@
+/* Editor styles, one file per area. Order matters: the one below wins. */
+@import './editor/toolbar-and-menus.css'; /* top bar, buttons, popovers and menus */
+@import './editor/left-panel.css'; /* main grid, media and presets */
+@import './editor/canvas.css'; /* stage, handles, empty states and playback controls */
+@import './editor/right-panel.css'; /* layer properties */
+@import './editor/timeline-and-graph.css'; /* bottom part: timeline and graph editor */
+@import './editor/dialogs.css'; /* command palette, notices, media and file drag */
+@import './editor/text-presets-masks.css'; /* tools, text, fonts, preset blocks, anchoring, masks and projects */
+@import './editor/ai.css'; /* dock AI tab */
+@import './editor/visual.css'; /* finishing and the same look as the Create screen (comes last: overrides the rest) */

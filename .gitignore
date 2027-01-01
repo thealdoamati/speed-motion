@@ -1,0 +1,20 @@
+node_modules
+test-results/
+playwright-report/
+.local-s3-cache/
+# downloaded reference videos (they are not ours)
+references/
+# old folder name
+referencias/
+
+# build
+dist/
+*.tsbuildinfo
+
+# secrets (API keys): never commit
+.env
+.env.*
+!.env.example
+
+# local agent instructions
+CLAUDE.local.md

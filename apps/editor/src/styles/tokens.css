@@ -1,0 +1,163 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --create-page: #0B0B0C;
+  --create-rail: #222225;
+  --create-raised: #3A3A3F;
+  --create-aura: 0.2;
+  --shadow-relevo: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  /* Core surfaces */
+  --bg: #0E0E0E;
+  --bg-stage: #090909;
+  --surface-1: #161616;
+  --surface-2: #1C1C1C;
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --surface-active: rgba(255, 255, 255, 0.08);
+  --surface-graph: #111111;
+
+  /* Hairline borders (6-8% opacity) */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  /* Text hierarchy (AA compliant) */
+  --text-primary: #EDEDED;
+  --text-secondary: #8A8A8A;
+  --text-tertiary: #5A5A5A;
+
+  /* Single selection & focus accent */
+  --accent: #FFFFFF;
+  --accent-fg: #0E0E0E;
+  --accent-muted: rgba(255, 255, 255, 0.12);
+
+  /* Timeline & interactive neutrals */
+  --track-bar: rgba(255, 255, 255, 0.11);
+  --track-bar-selected: rgba(255, 255, 255, 0.2);
+  --keyframe-idle: #767676;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-line-major: rgba(255, 255, 255, 0.08);
+  --work-area: rgba(255, 255, 255, 0.05);
+  --skeleton-base: rgba(255, 255, 255, 0.05);
+  --skeleton-sheen: rgba(255, 255, 255, 0.09);
+
+  /* Shadows: ONLY for popovers, menus, floating controls */
+  --shadow-popover: 0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-pill: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --create-page: #F4F4F5;
+  --create-rail: #ECECEE;
+  --create-raised: #FFFFFF;
+  --create-aura: 0.16;
+  --shadow-relevo: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+  /* Core surfaces */
+  --bg: #FAFAF9;
+  --bg-stage: #F1F1EF;
+  --surface-1: #FFFFFF;
+  --surface-2: #F4F4F3;
+  --surface-hover: rgba(0, 0, 0, 0.04);
+  --surface-active: rgba(0, 0, 0, 0.07);
+  --surface-graph: #EEEEEC;
+
+  /* Hairline borders (6-8% opacity) */
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.12);
+
+  /* Text hierarchy (AA compliant) */
+  --text-primary: #111111;
+  --text-secondary: #6B6B6B;
+  --text-tertiary: #A1A1A1;
+
+  /* Single selection & focus accent */
+  --accent: #000000;
+  --accent-fg: #FFFFFF;
+  --accent-muted: rgba(0, 0, 0, 0.08);
+
+  /* Timeline & interactive neutrals */
+  --track-bar: rgba(0, 0, 0, 0.08);
+  --track-bar-selected: rgba(0, 0, 0, 0.15);
+  --keyframe-idle: #8E8E8E;
+  --grid-line: rgba(0, 0, 0, 0.045);
+  --grid-line-major: rgba(0, 0, 0, 0.08);
+  --work-area: rgba(0, 0, 0, 0.04);
+  --skeleton-base: rgba(0, 0, 0, 0.05);
+  --skeleton-sheen: rgba(0, 0, 0, 0.09);
+
+  /* Shadows: ONLY for popovers, menus, floating controls */
+  --shadow-popover: 0 18px 48px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-pill: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+:root {
+  /* AI gradient (icon/tab/send): the only use of color outside monochrome */
+  --ai-1: #6F8BFF;
+  --ai-2: #B07CFF;
+  --ai-3: #FF8AC8;
+
+  /* Speed Motion logo: the square and the dot are the same in both themes */
+  --brand-square: #161618;
+  --brand-border: rgba(255, 255, 255, 0.08);
+  --brand-dot: #ffffff;
+
+  /* Graph editor property curves ONLY (desaturated) */
+  --graph-position: #7AA7FF;
+  --graph-scale: #7FD1AE;
+  --graph-rotation: #F2B77A;
+  --graph-opacity: #C9A2F5;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-15: 15px;
+  --text-18: 18px;
+  --text-24: 24px;
+  --text-32: 32px;
+  --text-40: 40px;
+
+  /* Radii */
+  --radius-control: 10px;
+  --thumb-bg: #85858c;
+  --radius-panel: 14px;
+  --radius-canvas: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* 4px Spacing grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  /* UI Motion */
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-ui: 180ms;
+
+  /* Layout metrics */
+  --topbar-h: 52px;
+  --left-panel-w: 240px;
+  --right-panel-w: 280px;
+
+  /* Create screen */
+  --create-top-h: 56px;
+  --create-column-w: 680px;
+  --create-side-w: 340px;
+  --create-inspector-w: 304px;
+  --create-target: 36px;
+  --create-paper: #FFFFFF;
+  --create-ink: #15121C;
+  --create-veil: rgba(0, 0, 0, 0.6);
+}
