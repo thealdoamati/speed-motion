@@ -17,7 +17,7 @@
     "@speed-motion/db": "workspace:*",
     "@speed-motion/ai": "workspace:*",
     "@speed-motion/schema": "workspace:*",
-    "undici": "^6"
+    "undici": "^8"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
